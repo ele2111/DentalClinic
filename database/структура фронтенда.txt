@@ -1,0 +1,96 @@
+﻿14. Простой фронтенд на React (основные компоненты)
+Вот базовая структура фронтенда:
+
+text
+dental-clinic-frontend/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── patients/
+│   │   │   ├── PatientList.js
+│   │   │   ├── PatientForm.js
+│   │   │   └── PatientDetails.js
+│   │   ├── medical-workers/
+│   │   │   ├── MedicalWorkerList.js
+│   │   │   ├── MedicalWorkerForm.js
+│   │   │   └── MedicalWorkerDetails.js
+│   │   ├── visits/
+│   │   │   ├── VisitList.js
+│   │   │   ├── VisitForm.js
+│   │   │   └── VisitCalendar.js
+│   │   └── common/
+│   │       ├── Header.js
+│   │       ├── Sidebar.js
+│   │       └── SearchBar.js
+│   ├── services/
+│   │   ├── api.js
+│   │   ├── patientService.js
+│   │   ├── medicalWorkerService.js
+│   │   └── visitService.js
+│   ├── App.js
+│   └── index.js
+├── package.json
+└── README.md
+15. Инструкция по запуску
+1. Настройка базы данных PostgreSQL:
+bash
+# Установите PostgreSQL
+# Создайте базу данных:
+createdb dental_clinic_db
+# Выполните SQL скрипт из database/init.sql
+2. Запуск приложения Spring Boot:
+bash
+mvn clean install
+mvn spring-boot:run
+3. Использование Docker:
+bash
+# Соберите и запустите с Docker Compose
+docker-compose up --build
+16. API Endpoints
+Пациенты:
+POST /api/patients - создать пациента
+
+GET /api/patients - получить всех пациентов
+
+GET /api/patients/{id} - получить пациента по ID
+
+PUT /api/patients/{id} - обновить пациента
+
+DELETE /api/patients/{id} - удалить пациента
+
+GET /api/patients/search?query=... - поиск пациентов
+
+Медицинские работники:
+POST /api/medical-workers - создать медработника
+
+GET /api/medical-workers - получить всех медработников
+
+GET /api/medical-workers/active - получить активных медработников
+
+GET /api/medical-workers/{id} - получить медработника по ID
+
+PUT /api/medical-workers/{id} - обновить медработника
+
+DELETE /api/medical-workers/{id} - удалить медработника
+
+PATCH /api/medical-workers/{id}/toggle-active - изменить статус активности
+
+Визиты:
+POST /api/visits - создать визит
+
+GET /api/visits - получить все визиты
+
+GET /api/visits/{id} - получить визит по ID
+
+PUT /api/visits/{id} - обновить визит
+
+DELETE /api/visits/{id} - удалить визит
+
+GET /api/visits/patient/{patientId} - получить визиты пациента
+
+GET /api/visits/doctor/{doctorId} - получить визиты врача
+
+GET /api/visits/schedule?start=...&end=... - получить визиты за период
+
+Этот проект предоставляет полную систему учета пациентов стоматологической клиники с современным стеком технологий. 
+Вы можете дополнить его фронтендом на React, Vue или Angular по вашему выбору.
